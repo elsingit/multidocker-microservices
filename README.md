@@ -1,1 +1,1 @@
-I knew a bit about Docker and docker-compose, as I had used it in the advanced backend course. I also had a vague understanding of databases and REST APis beforehand.
+I knew a bit about Docker and docker-compose, as I had used it in the advanced backend course. I also had a vague understanding of databases and REST APis beforehand. I have commented some parts of this project as a reminder for myself what something does; if I was doing this as a group work, I would have commented differently.

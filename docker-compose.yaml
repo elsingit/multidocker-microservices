@@ -3,7 +3,7 @@ services:
   api:
     build: ./api
     ports:
-      - "8199:8199"
+      - "8199:8100" #First is the host port, second is container port
     networks:
       - api-network
 
@@ -22,6 +22,10 @@ services:
 
   postgres:
       image: postgres:17
+      environment:
+        POSTGRES_DB: blocklist
+        POSTGRES_USER: blocklist
+        POSTGRES_PASSWORD: blocklist-password
       networks:
         - db-network
       volumes:
