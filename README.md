@@ -1,1 +1,1 @@
-This is a template readme file to enforce main default branch. Edit this file as you see fit.
+I knew a bit about Docker and docker-compose, as I had used it in the advanced backend course. I also had a vague understanding of databases and REST APis beforehand.

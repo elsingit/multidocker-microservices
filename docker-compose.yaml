@@ -1,0 +1,39 @@
+services:
+
+  api:
+    build: ./api
+    ports:
+      - "8199:8199"
+    networks:
+      - api-network
+
+  log:
+    build: ./log
+    networks:
+      - api-network
+    volumes:
+      - log-data:/app/data
+
+  blocklist:
+    build: ./blocklist
+    networks:
+      - api-network
+      - db-network
+
+  postgres:
+      image: postgres:17
+      networks:
+        - db-network
+      volumes:
+        - postgres-data:/var/lib/postgresql/data
+
+networks:
+  api-network:
+    internal: true #No external connectivity outside container network
+
+  db-network:
+    internal: true #No external connectivity
+
+volumes:
+  postgres-data:
+  log-data:
