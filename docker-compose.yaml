@@ -3,7 +3,7 @@ services:
   api:
     build: ./api
     ports:
-      - "8199:8100" #First is the host port, second is container port
+      - "8199:8100" #First = the host port, second = container port
     networks:
       - api-network
 
@@ -26,6 +26,7 @@ services:
         POSTGRES_DB: blocklist
         POSTGRES_USER: blocklist
         POSTGRES_PASSWORD: blocklist-password
+        #Hard-coding credentials is bad outside of practice exercises
       networks:
         - db-network
       volumes:
@@ -34,7 +35,6 @@ services:
 networks:
   api-network:
     internal: true #No external connectivity outside container network
-
   db-network:
     internal: true #No external connectivity
 
