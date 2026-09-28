@@ -30,7 +30,7 @@ async def root(request: Request):
         return Response(status_code=404)
 
     try:
-        log_resp = await client.get("f{LOG_SERVICIE_URL}/")
+        log_resp = await client.get(f"{LOG_SERVICE_URL}/")
         log_resp.raise_for_status()
     except httpx.HTTPError:
         return Response(content="Bad Gateway", status_code=502)
@@ -55,18 +55,52 @@ async def get_log():
         status_code=resp.status_code,
     )
 
-@app.post("/log")
-def send_log(message: str):
 
-    response = httpx.post(
-        "http://log:8000/logs",
-        json={
-            "message": message,
-            "level": "INFO"
-        }
+@app.get("/blocklist")
+async def get_blocklist():
+    try:
+        resp = await client.get(f"{BLOCKLIST_SERVICE_URL}/blocklist")
+        resp.raise_for_status()
+    except httpx.HTTPError:
+        return Response(content="Bad Gateway", status_code=502)
+ 
+    return Response(
+        content=resp.text,
+        media_type=resp.headers.get("content-type", "text/plain"),
+        status_code=resp.status_code,
     )
-
-    return {
-        "status": "sent",
-        "log_response": response.json()
-        }
+ 
+ 
+@app.get("/clear")
+async def clear_all():
+    try:
+        log_resp = await client.post(f"{LOG_SERVICE_URL}/clear")
+        log_resp.raise_for_status()
+        blocklist_resp = await client.post(f"{BLOCKLIST_SERVICE_URL}/clear")
+        blocklist_resp.raise_for_status()
+    except httpx.HTTPError:
+        return Response(content="Bad Gateway", status_code=502)
+ 
+    return Response(content="complete", media_type="text/plain", status_code=200)
+ 
+ 
+# Catch-all defined last: FastAPI matches routes in declaration
+# order, so the explicit GET routes above always win first.
+@app.api_route("/{full_path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
+async def catch_all(full_path: str, request: Request):
+    ip = get_client_ip(request)
+    body = f"{ip},/{full_path}"
+ 
+    try:
+        resp = await client.post(
+            f"{BLOCKLIST_SERVICE_URL}/blocklist",
+            content=body,
+            headers={"content-type": "text/plain"},
+        )
+        resp.raise_for_status()
+    except httpx.HTTPError:
+        return Response(content="Bad Gateway", status_code=502)
+ 
+    if resp.text.strip() == "true":
+        return Response(status_code=404)
+    return Response(status_code=401)
