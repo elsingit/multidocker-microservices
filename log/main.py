@@ -9,21 +9,15 @@ app = FastAPI()
 
 LOG_FILE = Path("/app/data/log.txt")
 
-
-def get_next_counter() -> int:
-    if not LOG_FILE.exists():
-        return 1
-
-    lines = LOG_FILE.read_text().splitlines()
-
-    return len(lines) + 1
-
+counter = 0
 
 @app.get("/", response_class=PlainTextResponse)
 def root():
+    global counter
+
     LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-    counter = get_next_counter()
+    counter += 1
 
     timestamp = (
         datetime.now(timezone.utc)
