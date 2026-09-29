@@ -86,7 +86,7 @@ async def clear_all():
  
 # Catch-all defined last: FastAPI matches routes in declaration
 # order, so the explicit GET routes above always win first.
-@app.api_route("/{full_path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
+@app.api_route("/{full_path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"])
 async def catch_all(full_path: str, request: Request):
     ip = get_client_ip(request)
     body = f"{ip},/{full_path}"

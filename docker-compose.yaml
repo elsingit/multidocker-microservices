@@ -3,7 +3,7 @@ services:
   api:
     build: ./api
     ports:
-      - "8199:8100"
+      - "8199:8199"
     networks:
       - api-network
       - api-public
