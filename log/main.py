@@ -43,6 +43,8 @@ def get_log():
 
 @app.post("/clear", response_class=PlainTextResponse)
 def clear_log():
+    global counter
+    counter = 0
     LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     LOG_FILE.write_text("")
